@@ -8,6 +8,12 @@
 
 Poproś model o kod w Pythonie, sprawdź go i uruchom w przeglądarce. Wynik możesz wstawić do tej samej rozmowy. Panel otworzysz turkusowym przyciskiem Dot lub skrótem **Alt+D**.
 
+## Standard czy Creative
+
+Po wyborze modelu czatu instalator pyta o wersję. **Standard** instaluje narzędzia czatu. **Creative** pobiera też [ComfyUI 0.46.0](https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.46.0), PyTorch z CUDA oraz [FLUX.2 Klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) z enkoderem i VAE. Przygotuj co najmniej 30 GB dodatkowego miejsca na dysku profilu Windows. Same wagi zajmują około 16,1 GB. Potrzebujesz zgodnej karty NVIDIA i sterownika obsługującego CUDA 13.
+
+Jeśli poprzednia usługa nadal działa, po instalacji uruchom ponownie Windows. Jako lokalny administrator otwórz Dot > **Obrazy**. Poczekaj na start ComfyUI pod adresem 127.0.0.1:8191, wpisz opis i wygeneruj obraz. Kliknij wynik, żeby pobrać PNG 1024 x 1024. Najpierw poczekaj na zakończenie odpowiedzi na czacie. Panel zwalnia wybrany model Ollamy przed generowaniem i zleca zwolnienie pamięci GPU po nim. Pliki pozostają w lokalnym katalogu output ComfyUI. Creative to wersja testowa. Pełne pobieranie i generowanie na GPU wymagają jeszcze testu na czystym komputerze.
+
 ## Wybierz model
 
 | Opcja | Zastosowanie | Pobieranie |

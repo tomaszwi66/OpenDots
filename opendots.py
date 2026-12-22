@@ -48,6 +48,10 @@ def spawn(args, name):
 
 def serve():
     os.chdir(DATA)
+    images = settings().get("creative", False)
+    if images:
+        import creative
+        creative.configure()
     key = DATA / ".webui_secret_key"
     if not key.exists():
         key.write_text(secrets.token_hex(32))
@@ -71,7 +75,7 @@ def serve():
         name = path.lstrip("/")
         headers = {"Cache-Control": "no-store"}
         if name == "dot.js":
-            prefs = json.dumps({"language": language(), "model": settings()["model"]})
+            prefs = json.dumps({"language": language(), "model": settings()["model"], "creative": images})
             return Response("window.dotPrefs=" + prefs + ";\n" + (BASE / name).read_text("utf8"),
                             media_type="application/javascript", headers=headers)
         if name in {"Dot.png", "lab.html", "lab.js", "worker.js"}:
@@ -87,6 +91,8 @@ def serve():
 
     web.SPAStaticFiles.get_response = page
     router = APIRouter()
+    if images:
+        creative.routes(router, web.get_admin_user, settings()["model"])
 
     @router.post("/dot/gpu")
     def gpu(free: bool = False, user=Depends(web.get_admin_user)):
@@ -143,6 +149,9 @@ def launch():
         if not any(item["name"] == model for item in tags["models"]):
             raise RuntimeError(("Brak modelu: " if pl else "Missing model: ") + model)
         if not get(PANEL + "/api/version"):
+            if settings().get("creative"):
+                import creative
+                creative.start(get, spawn)
             process = spawn([Path(sys.executable).with_name("python.exe"), BASE / "opendots.py", "--serve"], "web")
             wait(PANEL + "/api/version", "Uruchamiam Dot..." if pl else "Starting Dot...", process)
         with HTTP.open(PANEL + "/dot.js", timeout=5) as response:
@@ -166,6 +175,8 @@ if __name__ == "__main__":
     DATA.mkdir(parents=True, exist_ok=True)
     if "--setup" in sys.argv:
         prefs = settings()
+        if "DOT_CREATIVE" in os.environ:
+            prefs["creative"] = os.environ["DOT_CREATIVE"] == "1"
         if os.getenv("DOT_MODEL"):
             prefs["model"] = os.environ["DOT_MODEL"]
         tmp = CONFIG.with_suffix(".tmp")

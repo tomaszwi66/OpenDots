@@ -145,3 +145,35 @@ function speak(text){
 speechSynthesis.getVoices()
 click('voice',()=>speak(pl?'Cześć! Tu Dot.':'Hello! I am Dot.'))
 click('read',()=>speak($('report').textContent||$('stdout').textContent||(pl?'Brak wyniku.':'No output yet.')))
+
+if(prefs.creative){
+ const tab=document.createElement('button')
+ tab.textContent=pl?'Obrazy':'Images'
+ document.querySelector('nav').append(tab)
+ const area=document.createElement('section')
+ area.hidden=true
+ area.innerHTML='<p>FLUX.2 Klein 4B · 1024 × 1024</p><textarea id="prompt" rows="3" maxlength="4000"></textarea><button class="go" id="generate"></button><p id="progress"></p><a id="download" download="OpenDots.png"><img id="picture" style="max-width:100%" hidden></a>'
+ $('status').before(area)
+ $('prompt').placeholder=pl?'Opisz obraz...':'Describe an image...'
+ $('generate').textContent=pl?'Generuj obraz':'Generate image'
+ tab.onclick=()=>{
+  document.querySelectorAll('section').forEach(s=>s.hidden=s!==area)
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b===tab))
+  say('')
+ }
+ click('generate',async()=>{
+  const prompt=$('prompt').value.trim()
+  if(!prompt)return
+  $('generate').disabled=true
+  $('progress').textContent=pl?'Generuję lokalnie...':'Generating locally...'
+  try{
+   const r=await fetch('/dot/image',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})})
+   if(!r.ok)throw Error(r.status+' '+(await r.text()).slice(0,160))
+   if($('picture').src)URL.revokeObjectURL($('picture').src)
+   $('picture').src=$('download').href=URL.createObjectURL(await r.blob())
+   $('picture').hidden=false
+   $('progress').textContent=pl?'Kliknij obraz, aby pobrać PNG.':'Click the image to download the PNG.'
+  }catch(e){$('progress').textContent=String(e)}
+  finally{$('generate').disabled=false}
+ })
+}

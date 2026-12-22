@@ -8,6 +8,12 @@
 
 Ask a local model for Python code, review it, run it in the browser and bring the results back into the same conversation. OpenDots connects those steps through one floating button in Open WebUI.
 
+## Standard or Creative
+
+Install.cmd asks for a chat model, then an edition. **Standard** installs the chat tools. **Creative** also downloads [ComfyUI 0.46.0](https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.46.0), CUDA PyTorch and [FLUX.2 Klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) with its encoder and VAE. Allow at least 30 GB extra on the Windows user drive. The three weights alone total about 16.1 GB. Use a compatible NVIDIA GPU and a CUDA 13 compatible driver.
+
+After installation restart Windows if the previous service is running. Open Dot > **Images** as the local administrator. Wait for ComfyUI to start on 127.0.0.1:8191, enter a prompt, generate and click the result to download a 1024 x 1024 PNG. Finish chat generation first. This tool unloads the selected Ollama model before rendering and requests GPU cleanup afterwards. Images remain in the local ComfyUI output folder. Creative is experimental. The complete download and GPU pipeline still need a clean-machine test.
+
 ## Choose your model
 
 | Install option | Best for | Download |
