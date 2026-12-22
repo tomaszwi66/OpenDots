@@ -1,4 +1,4 @@
-<p align="center"><img src="Dot.png" width="104" alt="Dot"></p>
+![OpenDots na laptopie i turkusowy Dot. Darmowy asystent do pracy z Pythonem, wyszukiwania w sieci, zarządzania pamięcią i czytania wyników na głos.](OpenDots-banner.png)
 
 # OpenDots
 

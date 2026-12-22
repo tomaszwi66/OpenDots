@@ -1,4 +1,4 @@
-<p align="center"><img src="Dot.png" width="104" alt="Dot"></p>
+![OpenDots on a laptop with the turquoise Dot mascot. Free local AI for Python, web research, memory and voice.](OpenDots-banner.png)
 
 # OpenDots
 
