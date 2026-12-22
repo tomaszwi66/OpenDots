@@ -8,6 +8,15 @@
 
 Ask a local model for Python code, review it, run it in the browser and bring the results back into the same conversation. OpenDots connects those steps through one floating button in Open WebUI.
 
+## Choose your model
+
+| Install option | Best for | Download |
+| --- | --- | --- |
+| 1. Qwen 4 35B-A3B, Q4_K_M | Text, screenshots and image questions. OpenDots sets a 32K context. | About 37 GB for the model alone |
+| 2. Qwen3 4B | Text chat on smaller machines | A few GB |
+
+Choose one during setup. [Qwen 4](https://ollama.com/library/qwen4:35b-a3b-q4_K_M) needs substantial system and GPU memory. Start with option 2 if resources are limited. File size is not a VRAM requirement. Allow extra disk space for dependencies and data.
+
 ## Try it in a minute
 
 After setup, click the turquoise Dot or press **Alt+D**. Open **Workspace**, pick **Chart and PDF** and run the example. Download the PNG and PDF. For your own data, attach a CSV in Workspace, select **CSV analysis** and inspect the summary before inserting it into chat.
@@ -23,7 +32,7 @@ After setup, click the turquoise Dot or press **Alt+D**. Open **Workspace**, pic
 
 1. Install [Python 3.12 x64](https://www.python.org/downloads/windows/) with Tk and the Python launcher. Use Windows 11 with Edge and WinGet. If WinGet is unavailable, install [Ollama](https://ollama.com/download/windows) first.
 2. Download this repository with **Code > Download ZIP** and extract it to a writable folder.
-3. Review and run **Install.cmd**. It creates a virtual environment, installs the dependencies, uses or installs Ollama and downloads `qwen3:4b`. Allow time and disk space for several GB of downloads.
+3. Review and run **Install.cmd**. It creates a virtual environment, installs the dependencies, uses or installs Ollama and downloads your selected model. Allow time and disk space for several GB of downloads.
 4. Run **Start.cmd**. Create a local Open WebUI account if prompted. The first account administers this instance. First startup may download additional assets.
 5. Choose **English** or **Polski** in the Dot panel. The initial setting follows the Windows display language. Open WebUI has a separate language setting. Install a matching local Windows voice for speech.
 
@@ -31,7 +40,7 @@ OpenDots uses [127.0.0.1:8787](http://127.0.0.1:8787) and Ollama on port 11434. 
 
 ### Use another model
 
-Run `ollama pull` with the desired model tag. Set the exact tag in the `model` field of `settings.json` in the data directory, restart the service and select the model in chat. For screenshots, choose a vision-capable model. The default model is intended for text.
+Run `ollama pull` with the desired model tag. Set the exact tag in the `model` field of `settings.json` in the data directory, restart the service and select the model in chat. For screenshots, choose a vision-capable model. For Qwen 4 use `opendots-qwen4:32k`. Rerunning Install.cmd changes your model selection and preserves other preferences.
 
 ## Privacy and limits
 

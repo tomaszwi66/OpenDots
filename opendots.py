@@ -21,7 +21,7 @@ HTTP = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 def settings():
     if CONFIG.exists():
         return json.loads(CONFIG.read_text("utf-8-sig"))
-    return {"language": "auto", "model": os.getenv("DOT_MODEL", "qwen3:4b")}
+    return {"language": "auto", "model": os.getenv("DOT_MODEL", "opendots-qwen4:32k")}
 
 
 def language():
@@ -152,7 +152,9 @@ def launch():
                     for k in ("ProgramFiles(x86)", "ProgramFiles", "LOCALAPPDATA")
                     if k in os.environ and (Path(os.environ[k]) / "Microsoft/Edge/Application/msedge.exe").exists())
         w, h = min(1240, width-32), min(880, height-88)
-        spawn([edge, "--app=" + PANEL, f"--window-size={w},{h}",
+        from urllib.parse import urlencode
+        url = PANEL + "/?" + urlencode({"models": model})
+        spawn([edge, "--app=" + url, f"--window-size={w},{h}",
                f"--window-position={(width-w)//2},{(height-h)//2}"], "edge")
     except Exception as error:
         messagebox.showerror("OpenDots", str(error))
@@ -163,8 +165,12 @@ def launch():
 if __name__ == "__main__":
     DATA.mkdir(parents=True, exist_ok=True)
     if "--setup" in sys.argv:
-        if not CONFIG.exists():
-            CONFIG.write_text(json.dumps(settings(), indent=2), "utf8")
+        prefs = settings()
+        if os.getenv("DOT_MODEL"):
+            prefs["model"] = os.environ["DOT_MODEL"]
+        tmp = CONFIG.with_suffix(".tmp")
+        tmp.write_text(json.dumps(prefs, indent=2), "utf8")
+        tmp.replace(CONFIG)
     elif "--serve" in sys.argv:
         serve()
     else:
